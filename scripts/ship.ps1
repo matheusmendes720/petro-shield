@@ -88,7 +88,8 @@ foreach ($p in $probePaths) {
     $resp = Invoke-WebRequest -Uri $u -UseBasicParsing -TimeoutSec 15
     if ($resp.StatusCode -ne 200) { throw "Probe failed ($($resp.StatusCode)) on $u" }
     if ($p -eq "/petroshield-finance/world.geojson") {
-        $geo = $resp.Content | ConvertFrom-Json
+        $geoText = if ($resp.Content -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($resp.Content) } else { [string]$resp.Content }
+        $geo = $geoText | ConvertFrom-Json
         if ($geo.type -ne "FeatureCollection") { throw "world.geojson did not return FeatureCollection" }
     }
     if ($p -eq "/deploy-manifest.json") {
