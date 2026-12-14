@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 $SiteId = "717766b8-34af-4457-8371-a13c33f19ff9"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
-$payload = "{`"site_id`":`"$SiteId`"}"
+$payload = "{`"site_id`":`"$SiteId`"}" -replace '"', '\"'
 $raw = (netlify api listSiteDeploys --data $payload | Out-String)
 if ($LASTEXITCODE -ne 0) { throw "listSiteDeploys failed" }
 $deploys = $raw | ConvertFrom-Json
@@ -45,7 +45,7 @@ if ($Previous) {
 }
 
 Write-Host "==> Restoring petroshield-hub to deploy_id=$targetId ..." -ForegroundColor Yellow
-$restorePayload = "{`"site_id`":`"$SiteId`",`"deploy_id`":`"$targetId`"}"
+$restorePayload = "{`"site_id`":`"$SiteId`",`"deploy_id`":`"$targetId`"}" -replace '"', '\"'
 $restoreRaw = (netlify api restoreSiteDeploy --data $restorePayload | Out-String)
 if ($LASTEXITCODE -ne 0) { throw "restoreSiteDeploy failed: $restoreRaw" }
 
