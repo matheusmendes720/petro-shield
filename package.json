@@ -11,6 +11,12 @@
     "clean": "node scripts/clean.mjs",
     "lint": "node scripts/lint.mjs",
     "test": "node scripts/test.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "deploy:preview": "powershell -ExecutionPolicy Bypass -File scripts/ship.ps1 -Mode preview",
+    "deploy:prod": "powershell -ExecutionPolicy Bypass -File scripts/ship.ps1 -Mode prod",
+    "rollback": "powershell -ExecutionPolicy Bypass -File scripts/rollback.ps1 -List",
+    "rollback:prev": "powershell -ExecutionPolicy Bypass -File scripts/rollback.ps1 -Previous",
+    "wt:list": "powershell -ExecutionPolicy Bypass -File scripts/worktree.ps1 -Action list",
     "sync": "powershell -ExecutionPolicy Bypass -File scripts/sync.ps1",
     "sync:dry": "powershell -ExecutionPolicy Bypass -File scripts/sync.ps1 -DryRun"
   }

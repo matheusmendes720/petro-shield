@@ -82,16 +82,20 @@ jobs:
       - name: Build (orchestrated)
         run: bun run build
 
-      - name: Verify dist/ structure
-        # Sanity-check the build output. The publish dir is `dist/` with
-        # `index.html` at the root (the hub) and three sub-folders, one
-        # per sub-app. If any of these are missing, the deploy would 404.
+      - name: Verify dist/ structure & deploy manifest
+        run: node scripts/verify-dist.mjs
+
+      - name: Deploy to Netlify (when NETLIFY_AUTH_TOKEN & NETLIFY_SITE_ID secrets are set)
+        if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
-          test -f dist/index.html
-          test -f dist/axe-guard/index.html
-          test -f dist/soc-sys/index.html
-          test -f dist/petroshield-finance/index.html
-          echo "✓ all 4 sub-paths present in dist/"
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            npx --yes netlify-cli deploy --prod --dir=dist --message "CI main@${{ github.sha }}"
+          else
+            npx --yes netlify-cli deploy --dir=dist --message "CI PR@${{ github.sha }}"
+          fi
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
