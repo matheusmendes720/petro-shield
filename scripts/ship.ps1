@@ -56,7 +56,7 @@ $sha = (git rev-parse --short HEAD).Trim()
 $deployMsg = "[$branch@$sha] $Message"
 
 Write-Host "==> Deploying dist/ to Netlify ($Mode)..." -ForegroundColor Cyan
-$netlifyArgs = @("deploy", "--dir=dist", "--json", "--message", $deployMsg)
+$netlifyArgs = @("deploy", "--dir=dist", "--no-build", "--json", "--message", $deployMsg)
 if ($Mode -eq "prod") {
     $netlifyArgs += "--prod"
 }
