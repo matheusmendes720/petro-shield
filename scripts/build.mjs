@@ -96,7 +96,26 @@ for (const sub of SUBPROJECTS) {
     fail(`path not found: ${sub.dir}`)
   }
   if (!existsSync(join(subPath, 'node_modules'))) {
-    fail(`no node_modules in ${sub.dir} — run 'npm install' (or 'bun install') first`)
+    const pkgMgr = spawnSync('bun', ['--version'], { stdio: 'ignore' }).status === 0 ? 'bun' : 'npm'
+    step(`Installing dependencies in ${sub.dir} via ${pkgMgr}`)
+    const inst = spawnSync(pkgMgr, ['install'], {
+      cwd: subPath,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    })
+    if (inst.status !== 0) {
+      fail(`dependency install failed in ${sub.dir} (exit ${inst.status})`)
+    }
+  }
+  if (existsSync(join(subPath, 'prisma', 'schema.prisma'))) {
+    const prismaRes = spawnSync('npx', ['prisma', 'generate'], {
+      cwd: subPath,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    })
+    if (prismaRes.status !== 0) {
+      fail(`prisma generate failed in ${sub.dir} (exit ${prismaRes.status})`)
+    }
   }
 
   // Direct node invocation (bypasses npm-script shim, which is flaky on
@@ -128,7 +147,20 @@ for (const sub of SUBPROJECTS) {
   ok(`hoisted \u2192 dist/${sub.prefix}`)
 }
 
-// 4. Print tree
+// 4. Verify critical static assets & print tree
+const requiredOutputs = [
+  'index.html',
+  'axe-guard/index.html',
+  'petroshield-finance/index.html',
+  'petroshield-finance/world.geojson',
+  'soc-sys/index.html',
+]
+for (const relPath of requiredOutputs) {
+  if (!existsSync(join(rootDist, relPath))) {
+    fail(`missing required build output: dist/${relPath}`)
+  }
+}
+
 step('Final dist/ tree')
 function walk(dir, prefix = '') {
   const entries = readdirSync(dir).sort()
