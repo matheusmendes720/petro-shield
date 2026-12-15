@@ -1,0 +1,37 @@
+name: "UX/UI · Pacote de problemas visuais (apps)"
+description: "Agrupe problemas visuais do Hub, SOC-sys, AXE-Guard, Finance-CyberSec ou Docs."
+title: "[UX/UI] <app> — <tema do pacote>"
+labels: ["cluster:ux-ui", "grill-me"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App(s)
+      multiple: true
+      options: ["Hub (/)", "SOC-sys (/soc-sys/)", "AXE-Guard (/axe-guard/)", "Finance-CyberSec (/petroshield-finance/)", "Docs (/docs/)"]
+    validations: { required: true }
+  - type: textarea
+    id: problems
+    attributes:
+      label: Lista de problemas (um por linha)
+      placeholder: |
+        1. Aba 3: tabela de OPEX corta no iframe
+        2. Header do SOC-sys quebra abaixo de 900px
+    validations: { required: true }
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport
+      options: ["Iframe 1080x580", "1920x1080", "1366x768", "Mobile"]
+  - type: textarea
+    id: five_seconds
+    attributes:
+      label: O que o público deve entender em 5 segundos nesta tela?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] Sem scroll horizontal no viewport
+        - [ ] Hierarquia título > KPI > detalhe
+        - [ ] Funciona dentro do iframe do deck

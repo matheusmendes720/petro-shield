@@ -1,0 +1,29 @@
+name: "Dados · Iteração de produto de dados"
+description: "Schemas, widgets, gráficos e números do dashboard financeiro ou da docs."
+title: "[Data] <widget/aba> — <mudança>"
+labels: ["cluster:data-product"]
+body:
+  - type: dropdown
+    id: tab
+    attributes:
+      label: Aba / área
+      options: ["1. Financeira & Perdas", "2. Negócio, Cadeia & XR", "3. Infra IT & Contabilidade", "Docs /docs/"]
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      label: Mudança pedida (widget, gráfico, campo, schema)
+    validations: { required: true }
+  - type: textarea
+    id: variables
+    attributes:
+      label: Variáveis envolvidas
+      description: Numéricas / categóricas e de onde vêm em data/petroshield_verified_model.json.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] Número rastreável ao modelo verificado
+        - [ ] Teste Vitest nomeado pelo ID do requisito (FIN-xx)
+        - [ ] Sem dado mockado
