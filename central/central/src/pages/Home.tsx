@@ -37,8 +37,24 @@ export default function Home() {
         </div>
       </div>
 
-      <footer className="home-footer">
-        AXEGUARD_UNIFIED_HUB v2.0 // SENAI GRAND PRIX 2026
+      <footer className="home-footer" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+        <span>AXEGUARD_UNIFIED_HUB v2.0 // PETROSHIELD TCC 2026</span>
+        <a
+          href="/docs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            color: '#00FF41',
+            textDecoration: 'none',
+            border: '1px solid rgba(0,255,65,0.4)',
+            padding: '4px 10px',
+            borderRadius: '4px',
+            fontSize: '11px',
+            letterSpacing: '0.1em',
+          }}
+        >
+          DOCS TECH &amp; NEGÓCIO (/DOCS/) ↗
+        </a>
       </footer>
     </div>
   )

@@ -35,6 +35,7 @@ const requiredFiles = [
   'petroshield-finance/index.html',
   'petroshield-finance/world.geojson',
   'soc-sys/index.html',
+  'docs/index.html',
 ]
 
 for (const rel of requiredFiles) {
@@ -68,6 +69,19 @@ if (!axeHtml.includes('/axe-guard/assets/')) {
 }
 if (axeHtml.includes('My Google AI Studio App')) {
   fail('dist/axe-guard/index.html still contains stale AI Studio title')
+}
+
+const socHtml = readFileSync(join(distDir, 'soc-sys/index.html'), 'utf8')
+if (socHtml.includes('My Google AI Studio App')) {
+  fail('dist/soc-sys/index.html still contains stale AI Studio title')
+}
+
+const netlifyToml = readFileSync(join(repoRoot, 'netlify.toml'), 'utf8')
+if (netlifyToml.includes('X-Frame-Options = "SAMEORIGIN"')) {
+  fail('netlify.toml must not block cross-origin GitHub Pages iframes with X-Frame-Options = "SAMEORIGIN"')
+}
+if (!netlifyToml.includes('https://matheusmendes720.github.io')) {
+  fail('netlify.toml Content-Security-Policy frame-ancestors must allow https://matheusmendes720.github.io')
 }
 
 const manifest = {

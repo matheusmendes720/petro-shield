@@ -35,6 +35,11 @@
   to = "/soc-sys/index.html"
   status = 200
 
+[[redirects]]
+  from = "/docs/*"
+  to = "/docs/index.html"
+  status = 200
+
 # Hub is the root; if someone hits an unknown path at root, fall back to
 # the hub's index.html (which renders the Relic Shields landing).
 [[redirects]]
@@ -43,10 +48,12 @@
   status = 200
 
 # Security headers — applied to the whole site (all sub-paths).
+# Use CSP frame-ancestors instead of X-Frame-Options = "SAMEORIGIN" so the
+# GitHub Pages TCC presentation deck can embed all 4 apps via <iframe>.
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self' https://matheusmendes720.github.io https://petroshield-hub.netlify.app http://localhost:*"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 

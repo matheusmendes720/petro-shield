@@ -82,11 +82,17 @@ $auditEntry = [ordered]@{
 Add-Content -Path (Join-Path $logsDir "deploys.jsonl") -Value $auditEntry -Encoding UTF8
 
 Write-Host "==> Probing live endpoints on $targetUrl" -ForegroundColor Cyan
-$probePaths = @("/", "/axe-guard/", "/petroshield-finance/", "/petroshield-finance/world.geojson", "/soc-sys/", "/deploy-manifest.json")
+$probePaths = @("/", "/axe-guard/", "/petroshield-finance/", "/petroshield-finance/world.geojson", "/soc-sys/", "/docs/", "/deploy-manifest.json")
 foreach ($p in $probePaths) {
     $u = "$targetUrl$p"
     $resp = Invoke-WebRequest -Uri $u -UseBasicParsing -TimeoutSec 15
     if ($resp.StatusCode -ne 200) { throw "Probe failed ($($resp.StatusCode)) on $u" }
+    if ($p -eq "/") {
+        $csp = $resp.Headers["Content-Security-Policy"]
+        $xfo = $resp.Headers["X-Frame-Options"]
+        if ($xfo -eq "SAMEORIGIN") { throw "Live header still has X-Frame-Options: SAMEORIGIN" }
+        if (-not ($csp -like "*matheusmendes720.github.io*")) { throw "Live CSP missing frame-ancestors for matheusmendes720.github.io: $csp" }
+    }
     if ($p -eq "/petroshield-finance/world.geojson") {
         $geoText = if ($resp.Content -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($resp.Content) } else { [string]$resp.Content }
         $geo = $geoText | ConvertFrom-Json

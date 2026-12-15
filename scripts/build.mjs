@@ -147,6 +147,16 @@ for (const sub of SUBPROJECTS) {
   ok(`hoisted \u2192 dist/${sub.prefix}`)
 }
 
+// 3b. Hoist docs-portal -> dist/docs/
+const docsSrc = join(repoRoot, 'docs-portal')
+if (!existsSync(docsSrc)) {
+  fail('missing docs-portal/ directory')
+}
+const docsTarget = join(rootDist, 'docs')
+mkdirSync(docsTarget, { recursive: true })
+cpSync(docsSrc, docsTarget, { recursive: true })
+ok('hoisted \u2192 dist/docs/')
+
 // 4. Verify critical static assets & print tree
 const requiredOutputs = [
   'index.html',
@@ -154,6 +164,7 @@ const requiredOutputs = [
   'petroshield-finance/index.html',
   'petroshield-finance/world.geojson',
   'soc-sys/index.html',
+  'docs/index.html',
 ]
 for (const relPath of requiredOutputs) {
   if (!existsSync(join(rootDist, relPath))) {
